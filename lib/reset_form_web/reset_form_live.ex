@@ -16,7 +16,7 @@ defmodule ResetFormWeb.ResetFormLive do
       form:
         %MyForm{}
         |> Ecto.Changeset.change()
-        |> Phoenix.Component.to_form()
+        |> Phoenix.Component.to_form(id: "form-#{System.unique_integer()}")
     )
   end
 
@@ -63,7 +63,6 @@ defmodule ResetFormWeb.ResetFormLive do
   @impl Phoenix.LiveView
   def handle_event("validate", params, socket) do
     IO.inspect(params, label: "params")
-    socket = reset_form(socket)
 
     {:noreply, socket}
   end
